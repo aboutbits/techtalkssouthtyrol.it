@@ -1,6 +1,12 @@
 import { useEffect } from 'react'
 import { site } from '../../../data/site'
-import { IconLinkedIn, IconMail, IconUsers, IconX } from '../../icons/Icons'
+import {
+  IconDiscord,
+  IconLinkedIn,
+  IconMail,
+  IconUsers,
+  IconX,
+} from '../../icons/Icons'
 import { Brace } from '../../shared/Brace'
 import { IconPillLink, Pill } from '../../shared/Pill'
 
@@ -91,6 +97,15 @@ export function Hero() {
                 icon={<IconUsers className="size-5" />}
                 label="Meetup"
                 detail={site.meetupName}
+                external
+              />
+            </li>
+            <li>
+              <IconPillLink
+                href={site.discordUrl}
+                icon={<IconDiscord className="size-5" />}
+                label="Join our Discord"
+                detail={site.discordName}
                 external
               />
             </li>
