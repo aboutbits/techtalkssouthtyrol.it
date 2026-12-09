@@ -4,8 +4,8 @@ The website of the Tech Talks South Tyrol meetup: a Next.js site (Pages Router) 
 
 ## Commands
 
-- `npm run dev`: start the dev server (webpack, see below)
-- `npm run build`: build the site with webpack; `postbuild` writes the sitemap with next-sitemap
+- `npm run dev`: start the dev server
+- `npm run build`: build the site; `postbuild` writes the sitemap with next-sitemap
 - `npm run typecheck`, `npm run lint`, `npm run lint:fix`: run typecheck and lint before you commit
 - `npm run logo`: regenerate the logo and the icons in `public/images/icons`
 
@@ -20,7 +20,7 @@ The website of the Tech Talks South Tyrol meetup: a Next.js site (Pages Router) 
 
 ## Conventions
 
-- Both `dev` and `build` use webpack, not Turbopack: the Turbopack build adds an inline script that a CSP blocks, and `@next/bundle-analyzer` only works with webpack.
+- Both `dev` and `build` use Turbopack, the default of Next.js 16. Unlike boilerplate-web, the site sets no CSP and has no bundle analyzer, so it needs no webpack. Turbopack does not run a custom `webpack` config in `next.config.ts`; use `turbopack.rules` instead.
 - The pages are static and revalidate at most once an hour (`revalidateSeconds` in `src/lib/events.ts`), so an event moves from "next" to "past" after its day without a new deployment.
 - `next-env.d.ts` is generated and ignored by Git.
 
