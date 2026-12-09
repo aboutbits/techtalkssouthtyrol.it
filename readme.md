@@ -111,7 +111,7 @@ Optional Markdown content, for example arrival information. It is shown below th
 The home page shows an event as the "next event" until the end of the event day.
 The schedule of the next event is calculated from `startTime`: the first talk starts 15 minutes later, and every further talk starts 35 minutes after the talk before.
 After that day, the event moves to the past events.
-The pages are generated at build time, so a new deployment is necessary to move an event from "next" to "past".
+The pages are static and revalidate at most once an hour, so an event moves from "next" to "past" after its day without a new deployment.
 
 ### Slides
 

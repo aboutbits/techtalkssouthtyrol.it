@@ -21,7 +21,7 @@ The website of the Tech Talks South Tyrol meetup: a Next.js site (Pages Router) 
 ## Conventions
 
 - Both `dev` and `build` use webpack, not Turbopack: the Turbopack build adds an inline script that a CSP blocks, and `@next/bundle-analyzer` only works with webpack.
-- The pages are generated at build time; a new deployment moves an event from "next" to "past".
+- The pages are static and revalidate at most once an hour (`revalidateSeconds` in `src/lib/events.ts`), so an event moves from "next" to "past" after its day without a new deployment.
 - `next-env.d.ts` is generated and ignored by Git.
 
 <!-- BEGIN:nextjs-agent-rules -->
