@@ -5,7 +5,6 @@ import {
   formatTalkTime,
   getVenueName,
 } from '../../../lib/format'
-import { Event } from '../../../lib/types'
 import { AttendButton } from '../../events/AttendButton'
 import {
   IconArrowRight,
@@ -17,6 +16,7 @@ import {
 } from '../../icons/Icons'
 import { ButtonLink } from '../../shared/Button'
 import { Section, SectionHeader } from '../../shared/Section'
+import type { Event } from '../../../lib/types'
 
 type NextEventProps = {
   event: Event | null

@@ -1,4 +1,3 @@
-import { ReactNode } from 'react'
 import { site } from '../../../data/site'
 import { IconMail } from '../../icons/Icons'
 import { Layout } from '../../layout/Layout'
@@ -7,6 +6,7 @@ import { Brace } from '../../shared/Brace'
 import { ButtonLink } from '../../shared/Button'
 import { Pill } from '../../shared/Pill'
 import { Section, SectionHeader } from '../../shared/Section'
+import type { ReactNode } from 'react'
 
 type NotesPageProps = {
   label: string
@@ -33,8 +33,8 @@ export function NotesPage({
     <Layout>
       <Meta title={label} description={description} path={path} />
       <section className="relative overflow-hidden bg-navy text-white">
-        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-[2/5] h-full max-w-12 md:max-w-48 lg:max-w-72" />
-        <div className="relative mx-auto flex max-w-content flex-col items-start gap-8 py-18 pl-4 pr-16 md:px-10 md:pr-56 lg:py-24 lg:pr-80">
+        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-2/5 h-full max-w-12 md:max-w-48 lg:max-w-72" />
+        <div className="relative mx-auto flex max-w-content flex-col items-start gap-8 py-18 pr-16 pl-4 md:px-10 md:pr-56 lg:py-24 lg:pr-80">
           <Pill className="motion-safe:animate-enter">{label}</Pill>
           <h1 className="text-h1 font-normal motion-safe:animate-enter motion-safe:[animation-delay:100ms]">
             {title}
@@ -67,7 +67,7 @@ export function FactGrid({ facts }: { facts: Fact[] }) {
           key={fact.label}
           className="flex flex-col gap-3 rounded-3xl bg-navy/5 p-6 md:p-8"
         >
-          <span className="text-sm font-semibold uppercase tracking-widest text-slate-light">
+          <span className="text-sm font-semibold tracking-widest text-slate-light uppercase">
             {fact.label}
           </span>
           <span className="text-h3 font-semibold">{fact.value}</span>
@@ -105,7 +105,7 @@ export function ContentGuidelines() {
         {guidelines.map((guideline) => (
           <li
             key={guideline.title}
-            className="flex flex-col gap-4 rounded-3xl bg-white/70 p-6 backdrop-blur md:p-10"
+            className="flex flex-col gap-4 rounded-3xl bg-white/70 p-6 backdrop-blur-sm md:p-10"
           >
             <h3 className="text-h3 font-semibold">{guideline.title}</h3>
             <p className="text-md text-navy/80">{guideline.text}</p>

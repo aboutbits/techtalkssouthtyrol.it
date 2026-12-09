@@ -43,7 +43,7 @@ export function About({ stats }: AboutProps) {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col-reverse gap-1 rounded-3xl bg-white/60 p-6 backdrop-blur"
+            className="flex flex-col-reverse gap-1 rounded-3xl bg-white/60 p-6 backdrop-blur-sm"
           >
             <dt className="text-md text-slate">{stat.label}</dt>
             <dd className="text-h2 font-semibold">{stat.value}</dd>

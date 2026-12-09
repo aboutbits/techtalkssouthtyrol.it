@@ -1,4 +1,4 @@
-import { Event, SlideConfig } from './types'
+import type { Event, SlideConfig } from './types'
 
 /**
  * The slides of an event without a "presentation" field in the front matter.

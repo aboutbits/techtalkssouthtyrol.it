@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ReactNode } from 'react'
 import { site } from '../../data/site'
 import {
   IconDiscord,
@@ -10,6 +9,7 @@ import {
 } from '../icons/Icons'
 import { Logo } from '../shared/Logo'
 import { defaultNextEventPath, useNextEventPath } from './NextEventPath'
+import type { ReactNode } from 'react'
 
 const pages = [
   { href: '/', label: 'Home' },
@@ -117,7 +117,7 @@ type FooterGroupProps = {
 function FooterGroup({ title, label, children }: FooterGroupProps) {
   return (
     <nav aria-label={label} className="flex flex-col gap-4">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-muted">
+      <h2 className="text-xs font-semibold tracking-widest text-slate-muted uppercase">
         {title}
       </h2>
       <ul className="flex flex-col gap-3 text-sm">{children}</ul>

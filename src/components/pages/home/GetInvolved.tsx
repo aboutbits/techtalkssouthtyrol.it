@@ -26,7 +26,7 @@ export function GetInvolved() {
         {options.map((option) => (
           <li
             key={option.title}
-            className="flex flex-col items-start gap-6 rounded-3xl bg-white/70 p-6 backdrop-blur md:p-10"
+            className="flex flex-col items-start gap-6 rounded-3xl bg-white/70 p-6 backdrop-blur-sm md:p-10"
           >
             <h3 className="text-h3 font-semibold">{option.title}</h3>
             <p className="flex-1 text-md text-navy/80">{option.text}</p>

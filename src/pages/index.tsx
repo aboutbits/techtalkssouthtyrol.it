@@ -1,10 +1,11 @@
-import { HomePage, HomePageProps } from '../components/pages/home/HomePage'
+import { HomePage } from '../components/pages/home/HomePage'
 import {
   getAllEvents,
   getNextEventPath,
   revalidateSeconds,
   splitEvents,
 } from '../lib/events'
+import type { HomePageProps } from '../components/pages/home/HomePage'
 
 export function getStaticProps(): {
   props: HomePageProps & { nextEventPath: string }

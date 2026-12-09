@@ -1,5 +1,6 @@
 import { Section, SectionHeader } from '../../shared/Section'
-import { Fact, FactGrid, NotesPage } from './Notes'
+import { FactGrid, NotesPage } from './Notes'
+import type { Fact } from './Notes'
 
 const evening = [
   {

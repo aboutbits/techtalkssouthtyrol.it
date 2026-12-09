@@ -1,9 +1,9 @@
-import { MouseEvent } from 'react'
 import { site } from '../../data/site'
 import { trackEvent } from '../../lib/analytics'
-import { Event } from '../../lib/types'
 import { IconCalendar } from '../icons/Icons'
 import { buttonClasses } from '../shared/Button'
+import type { Event } from '../../lib/types'
+import type { MouseEvent } from 'react'
 
 type AttendButtonProps = {
   event: Event

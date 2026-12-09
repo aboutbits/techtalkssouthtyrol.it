@@ -1,13 +1,11 @@
-import {
-  EventsPage,
-  EventsPageProps,
-} from '../../components/pages/events/EventsPage'
+import { EventsPage } from '../../components/pages/events/EventsPage'
 import {
   getAllEvents,
   getNextEventPath,
   revalidateSeconds,
   splitEvents,
 } from '../../lib/events'
+import type { EventsPageProps } from '../../components/pages/events/EventsPage'
 
 export function getStaticProps() {
   const { upcoming, past } = splitEvents(getAllEvents())

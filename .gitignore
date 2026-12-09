@@ -43,6 +43,8 @@ translations-template.json
 
 # typescript
 *.tsbuildinfo
+
+# Next.js generated types, rewritten by every dev and build run
 next-env.d.ts
 
 # eslint

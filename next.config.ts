@@ -1,9 +1,6 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   env: {
     APP_VERSION: process.env.APP_VERSION ?? 'xxx',
     PLAUSIBLE_DOMAIN: process.env.PLAUSIBLE_DOMAIN,
@@ -25,15 +22,6 @@ const nextConfig: NextConfig = {
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     },
   ],
-  webpack: (config) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-    config.module.rules.push({
-      test: /\.md$/,
-      use: 'raw-loader',
-    })
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-    return config
-  },
 }
 
 export default nextConfig

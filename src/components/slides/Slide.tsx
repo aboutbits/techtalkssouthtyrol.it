@@ -1,8 +1,9 @@
 import classNames from 'classnames'
-import { ReactNode, useContext } from 'react'
+import { useContext } from 'react'
 import { Brace } from '../shared/Brace'
 import { Logo } from '../shared/Logo'
 import { SlideNumberContext } from './SlideDeck'
+import type { ReactNode } from 'react'
 
 export type SlideTone = 'navy' | 'white' | 'pastel'
 
@@ -133,14 +134,14 @@ export function SlideHeading({
     <div className={classNames('flex flex-col gap-[40px]', className)}>
       {label && <SlideLabel tone={tone}>{label}</SlideLabel>}
       {title && (
-        <h2 className="text-balance text-[96px] leading-none tracking-[-0.03em]">
+        <h2 className="text-[96px] leading-none tracking-[-0.03em] text-balance">
           {title}
         </h2>
       )}
       {subtitle && (
         <p
           className={classNames(
-            'text-balance text-[40px] leading-snug',
+            'text-[40px] leading-snug text-balance',
             tone === 'navy' ? 'text-slate-muted' : 'text-slate',
           )}
         >
@@ -183,13 +184,13 @@ export function SlidePointList({
     >
       {points.map((point) => (
         <li key={point.title} className="flex flex-col gap-[4px] py-[32px]">
-          <h3 className="text-[44px] font-semibold leading-tight">
+          <h3 className="text-[44px] leading-tight font-semibold">
             {point.title}
           </h3>
           {point.text && (
             <p
               className={classNames(
-                'text-balance text-[32px]',
+                'text-[32px] text-balance',
                 tone === 'navy' ? 'text-slate-muted' : 'text-slate',
               )}
             >

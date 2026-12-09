@@ -1,4 +1,3 @@
-import { Event } from '../../../lib/types'
 import { Layout } from '../../layout/Layout'
 import { Meta } from '../../layout/Meta'
 import { About } from './About'
@@ -8,6 +7,7 @@ import { Hero } from './Hero'
 import { NextEvent } from './NextEvent'
 import { PastEvents } from './PastEvents'
 import { Team } from './Team'
+import type { Event } from '../../../lib/types'
 
 export type HomePageProps = {
   nextEvent: Event | null

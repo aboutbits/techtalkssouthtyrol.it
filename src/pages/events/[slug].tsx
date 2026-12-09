@@ -1,4 +1,3 @@
-import { GetStaticPropsContext } from 'next'
 import { EventPage } from '../../components/pages/event/EventPage'
 import {
   getAllEvents,
@@ -7,6 +6,7 @@ import {
   revalidateSeconds,
   splitEvents,
 } from '../../lib/events'
+import type { GetStaticPropsContext } from 'next'
 
 type Props = Parameters<typeof EventPage>[0]
 
