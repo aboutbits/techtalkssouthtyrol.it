@@ -4,7 +4,6 @@ import {
   googleMapsUrl,
 } from '../../../lib/format'
 import { eventOgImagePath } from '../../../lib/og'
-import { Event } from '../../../lib/types'
 import { AttendButton } from '../../events/AttendButton'
 import { TalkDetails } from '../../events/TalkDetails'
 import {
@@ -20,6 +19,7 @@ import { ButtonLink } from '../../shared/Button'
 import { Markdown } from '../../shared/Markdown'
 import { Pill } from '../../shared/Pill'
 import { Section, SectionHeader } from '../../shared/Section'
+import type { Event } from '../../../lib/types'
 
 type EventPageProps = {
   event: Event
@@ -51,8 +51,8 @@ export function EventPage({
       />
 
       <section className="relative overflow-hidden bg-navy text-white">
-        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-[2/5] h-full max-w-12 md:max-w-48 lg:max-w-72" />
-        <div className="relative mx-auto flex max-w-content flex-col gap-10 py-12 pl-4 pr-16 md:px-10 md:pr-56 lg:py-18 lg:pr-80">
+        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-2/5 h-full max-w-12 md:max-w-48 lg:max-w-72" />
+        <div className="relative mx-auto flex max-w-content flex-col gap-10 py-12 pr-16 pl-4 md:px-10 md:pr-56 lg:py-18 lg:pr-80">
           <div className="flex flex-col items-start gap-6">
             <Pill className="motion-safe:animate-enter">
               {isUpcoming ? 'Next event' : 'Past event'}
@@ -129,7 +129,7 @@ export function EventPage({
         </div>
 
         {event.notes && (
-          <section className="bg-pastel mt-16 flex flex-col items-start gap-4 rounded-3xl p-6 md:p-10">
+          <section className="mt-16 flex flex-col items-start gap-4 rounded-3xl bg-pastel p-6 md:p-10">
             <div className="flex flex-col items-start gap-3">
               <span className="rounded-full bg-navy/10 px-4 py-1.5 text-sm">
                 Good to know
@@ -171,7 +171,7 @@ export function EventPage({
           <SectionHeader
             title="Will you be there?"
             // Nothing follows the header in this section
-            className="!mb-0"
+            className="mb-0!"
             description={
               <p className="max-w-2xl text-md text-navy/80">
                 Register on Meetup.com if you join Episode {event.episode} on{' '}

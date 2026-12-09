@@ -1,14 +1,14 @@
 import classNames from 'classnames'
 import Link from 'next/link'
-import { ReactNode } from 'react'
 import { formatShortDate, formatSpeakerNames } from '../../lib/format'
-import { Event } from '../../lib/types'
 import {
   IconBuilding,
   IconCalendar,
   IconMegaphone,
   IconPin,
 } from '../icons/Icons'
+import type { Event } from '../../lib/types'
+import type { ReactNode } from 'react'
 
 type EventCardProps = {
   event: Event
@@ -19,7 +19,7 @@ export function EventCard({ event, isUpcoming = false }: EventCardProps) {
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="bg-pastel relative flex flex-col rounded-3xl text-navy ring-1 ring-navy/10 transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+      className="relative flex flex-col rounded-3xl bg-pastel text-navy ring-1 ring-navy/10 transition-[box-shadow,translate] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
     >
       {isUpcoming && (
         <CornerBadge label="Next event" className="bg-navy text-white">
@@ -28,7 +28,7 @@ export function EventCard({ event, isUpcoming = false }: EventCardProps) {
       )}
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div className="flex flex-col gap-2">
-          <h3 className="text-[2rem] font-semibold leading-10">
+          <h3 className="text-[2rem]/10 font-semibold">
             Episode {event.episode}
           </h3>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate">
@@ -78,7 +78,7 @@ function CornerBadge({ label, className, children }: CornerBadgeProps) {
   return (
     <span
       className={classNames(
-        'absolute -top-5 right-4 inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ring-4 ring-white',
+        'absolute -top-5 right-4 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap ring-4 ring-white',
         className,
       )}
     >

@@ -14,7 +14,7 @@ export function Team() {
       <ul className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
         {team.map((member) => (
           <li key={member.name} className="flex flex-col gap-4">
-            <div className="bg-pastel relative aspect-square overflow-hidden rounded-3xl">
+            <div className="relative aspect-square overflow-hidden rounded-3xl bg-pastel">
               <Image
                 src={member.image}
                 alt={member.name}

@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { defaultNextEventPath } from '../components/layout/NextEventPath'
-import { Event, EventMeta } from './types'
+import type { Event, EventMeta } from './types'
 
 const eventsDirectory = path.join(process.cwd(), 'src/data/events')
 

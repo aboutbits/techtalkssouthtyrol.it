@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 import Link from 'next/link'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 export type ButtonVariant = 'light' | 'dark' | 'outline-light' | 'outline-dark'
 
@@ -20,7 +20,7 @@ const variants = {
 }
 
 const baseClasses =
-  'group inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
+  'group inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
 
 /**
  * The classes of a button, for a link that ButtonLink cannot render.

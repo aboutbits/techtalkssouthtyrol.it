@@ -1,9 +1,9 @@
-import { Event } from '../../../lib/types'
 import { EventCard } from '../../events/EventCard'
 import { Layout } from '../../layout/Layout'
 import { Meta } from '../../layout/Meta'
 import { Brace } from '../../shared/Brace'
 import { Pill } from '../../shared/Pill'
+import type { Event } from '../../../lib/types'
 
 export type EventsPageProps = {
   events: Event[]
@@ -23,8 +23,8 @@ export function EventsPage({ events, upcomingSlugs }: EventsPageProps) {
         path="/events"
       />
       <section className="relative overflow-hidden bg-navy text-white">
-        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-[2/5] h-full max-w-12 md:max-w-48 lg:max-w-72" />
-        <div className="relative mx-auto flex max-w-content flex-col items-start gap-8 py-18 pl-4 pr-16 md:px-10 md:pr-56 lg:py-24 lg:pr-80">
+        <Brace className="pointer-events-none absolute inset-y-0 right-0 aspect-2/5 h-full max-w-12 md:max-w-48 lg:max-w-72" />
+        <div className="relative mx-auto flex max-w-content flex-col items-start gap-8 py-18 pr-16 pl-4 md:px-10 md:pr-56 lg:py-24 lg:pr-80">
           <Pill className="motion-safe:animate-enter">All events</Pill>
           <h1 className="text-h1 font-normal motion-safe:animate-enter motion-safe:[animation-delay:100ms]">
             {events.length} episodes,{' '}

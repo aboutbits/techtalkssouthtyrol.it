@@ -1,15 +1,95 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer utilities {
-  /* The soft pastel gradient of the flyer */
-  .bg-pastel {
-    background-color: #fef3ce;
-    background-image:
-      radial-gradient(at 0% 100%, #a0d4e0 0px, transparent 55%),
-      radial-gradient(at 15% 25%, #fbdcda 0px, transparent 45%),
-      radial-gradient(at 100% 0%, #fef3ce 0px, transparent 50%),
-      radial-gradient(at 40% 90%, #bcd5dc 0px, transparent 50%);
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --color-*: initial;
+  --color-current: currentColor;
+  --color-transparent: rgba(0, 0, 0, 0);
+  --color-white: #ffffff;
+  --color-navy: #071b2d;
+  --color-navy-light: #0f2840;
+  --color-slate: #31404f;
+  --color-slate-light: #4a5a6a;
+  --color-slate-muted: #a3b0bd;
+  --color-cream: #fef3ce;
+  --color-blush: #fbdcda;
+  --color-mist: #bcd5dc;
+  --color-sky: #a0d4e0;
+
+  --font-*: initial;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+
+  --text-*: initial;
+  --text-display: clamp(3.5rem, 11vw, 9rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.04em;
+  --text-h1: clamp(2.75rem, 7vw, 5.5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: clamp(2.25rem, 5vw, 4rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.5rem, 3vw, 2.25rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2.25rem;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 2rem;
+  --text-md: 1.125rem;
+  --text-md--line-height: 1.75rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+
+  --container-content: 80rem;
+
+  /*
+   * The keyframes use "transform", because the translate utilities of
+   * Tailwind 4 use the "translate" property. So the animations do not block
+   * utilities such as hover:-translate-y-1.
+   */
+  --animate-enter: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-brace-in: brace-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
   }
+
+  @keyframes brace-in {
+    from {
+      opacity: 0;
+      transform: translateX(30%);
+    }
+  }
+}
+
+/*
+ * Tailwind 4 gives buttons the default cursor. Keep the pointer of Tailwind 3.
+ */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The soft pastel gradient of the flyer */
+@utility bg-pastel {
+  background-color: #fef3ce;
+  background-image:
+    radial-gradient(at 0% 100%, #a0d4e0 0px, transparent 55%),
+    radial-gradient(at 15% 25%, #fbdcda 0px, transparent 45%),
+    radial-gradient(at 100% 0%, #fef3ce 0px, transparent 50%),
+    radial-gradient(at 40% 90%, #bcd5dc 0px, transparent 50%);
 }

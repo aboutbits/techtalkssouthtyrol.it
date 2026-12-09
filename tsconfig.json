@@ -12,7 +12,8 @@
         "name": "next"
       }
     ],
-    "allowJs": true
+    "allowJs": true,
+    "types": ["node"]
   },
   "include": [
     "**/**.js",

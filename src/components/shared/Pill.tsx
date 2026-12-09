@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 type PillProps = {
   children: ReactNode
@@ -44,7 +44,7 @@ export function IconPillLink({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
-      className="group inline-flex items-center gap-3 rounded-full bg-slate py-1.5 pl-1.5 pr-6 text-white transition-colors hover:bg-slate-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group inline-flex items-center gap-3 rounded-full bg-slate py-1.5 pr-6 pl-1.5 text-white transition-colors hover:bg-slate-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy">
         {icon}

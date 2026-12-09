@@ -1,12 +1,7 @@
 import classNames from 'classnames'
-import {
-  ReactNode,
-  createContext,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react'
+import { createContext, useCallback, useEffect, useState } from 'react'
 import { IconArrowLeft, IconArrowRight, IconFullscreen } from '../icons/Icons'
+import type { ReactNode } from 'react'
 
 // All slides have this size. The deck scales them to fit the window.
 export const slideWidth = 1920
@@ -146,7 +141,7 @@ export function SlideDeck({ slides }: { slides: ReactNode[] }) {
     >
       <script dangerouslySetInnerHTML={{ __html: scaleScript }} />
       <div
-        className="shrink-0 print:!transform-none"
+        className="shrink-0 print:transform-none!"
         style={{
           width: slideWidth,
           height: slideHeight,
@@ -177,7 +172,7 @@ export function SlideDeck({ slides }: { slides: ReactNode[] }) {
       <nav
         aria-label="Slides"
         className={classNames(
-          'fixed bottom-4 right-4 flex items-center gap-1 rounded-full bg-slate/80 p-1 text-white backdrop-blur transition-opacity duration-500 print:hidden',
+          'fixed right-4 bottom-4 flex items-center gap-1 rounded-full bg-slate/80 p-1 text-white backdrop-blur-sm transition-opacity duration-500 print:hidden',
           isIdle && 'pointer-events-none opacity-0',
         )}
       >
@@ -234,7 +229,7 @@ function DeckButton({
         event.currentTarget.blur()
       }}
       disabled={disabled}
-      className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-slate-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 disabled:hover:bg-transparent"
+      className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-slate-light focus-visible:outline-2 focus-visible:outline-white disabled:opacity-30 disabled:hover:bg-transparent"
     >
       {children}
     </button>

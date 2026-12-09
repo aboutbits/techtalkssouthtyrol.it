@@ -1,5 +1,4 @@
 import { ImageResponse } from '@vercel/og'
-import { NextRequest } from 'next/server'
 import {
   OgFrame,
   OgPill,
@@ -8,6 +7,7 @@ import {
   ogSize,
 } from '../../components/og/OgLayout'
 import { site } from '../../data/site'
+import type { NextRequest } from 'next/server'
 
 export const config = {
   runtime: 'edge',

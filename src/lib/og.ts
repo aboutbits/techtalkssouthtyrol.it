@@ -1,5 +1,5 @@
 import { formatSpeakerNames } from './format'
-import { Event } from './types'
+import type { Event } from './types'
 
 /**
  * The path of the Open Graph image of an event, see pages/api/og-event.tsx.

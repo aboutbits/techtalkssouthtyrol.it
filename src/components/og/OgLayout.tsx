@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { bracePath } from '../shared/Brace'
+import type { ReactNode } from 'react'
 
 // The layout of the Open Graph images. The images are rendered with
 // @vercel/og, which supports inline styles and a subset of CSS only.

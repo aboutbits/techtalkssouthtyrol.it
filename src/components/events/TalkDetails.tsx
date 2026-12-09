@@ -1,7 +1,5 @@
 import Image from 'next/image'
-import { ComponentType } from 'react'
 import { formatInitials } from '../../lib/format'
-import { Speaker, SpeakerSocial, Talk } from '../../lib/types'
 import {
   IconBluesky,
   IconGitHub,
@@ -14,6 +12,8 @@ import {
 } from '../icons/Icons'
 import { ButtonLink } from '../shared/Button'
 import { Markdown } from '../shared/Markdown'
+import type { Speaker, SpeakerSocial, Talk } from '../../lib/types'
+import type { ComponentType } from 'react'
 
 const socialLinks: {
   key: keyof SpeakerSocial

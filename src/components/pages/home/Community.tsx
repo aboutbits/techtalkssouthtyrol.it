@@ -42,11 +42,11 @@ export function Community() {
             join by hand. Tell us a few words about yourself and we let you in.
           </p>
         </div>
-        <ul className="bg-pastel flex flex-col gap-4 rounded-3xl p-4 md:p-6">
+        <ul className="flex flex-col gap-4 rounded-3xl bg-pastel p-4 md:p-6">
           {channels.map((channel) => (
             <li
               key={channel.name}
-              className="flex flex-col gap-2 rounded-2xl bg-white/70 p-5 backdrop-blur md:p-6"
+              className="flex flex-col gap-2 rounded-2xl bg-white/70 p-5 backdrop-blur-sm md:p-6"
             >
               <span className="text-lg font-semibold">
                 <span aria-hidden="true" className="text-slate">

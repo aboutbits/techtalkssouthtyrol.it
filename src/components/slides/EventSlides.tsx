@@ -9,7 +9,6 @@ import {
   formatTalkTime,
   getVenueName,
 } from '../../lib/format'
-import { Event, SlideConfig, Speaker, Talk } from '../../lib/types'
 import {
   IconCalendar,
   IconDiscord,
@@ -21,6 +20,7 @@ import {
 } from '../icons/Icons'
 import { Markdown } from '../shared/Markdown'
 import { Slide, SlideHeading, SlideLabel, SlidePointList } from './Slide'
+import type { Event, SlideConfig, Speaker, Talk } from '../../lib/types'
 
 export type EventSlidesContext = {
   event: Event
@@ -76,7 +76,7 @@ function TitleSlide({ event }: { event: Event }) {
           Episode {event.episode}
         </SlideLabel>
         <h1
-          className={`text-[200px] font-normal leading-[0.95] tracking-[-0.04em] ${enterLate}`}
+          className={`text-[200px] leading-[0.95] font-normal tracking-[-0.04em] ${enterLate}`}
         >
           Tech Talks
           <br />
@@ -111,7 +111,7 @@ function EventFacts({
   return (
     <dl
       className={classNames(
-        'flex gap-[80px] whitespace-nowrap text-[32px] leading-[1.35]',
+        'flex gap-[80px] text-[32px] leading-[1.35] whitespace-nowrap',
         className,
       )}
     >
@@ -186,7 +186,7 @@ function formatSpeakerJob(speaker: Speaker) {
 function SpeakerName({ speaker }: { speaker: Speaker }) {
   return (
     <span className="flex flex-col">
-      <span className="text-[24px] font-semibold leading-tight">
+      <span className="text-[24px] leading-tight font-semibold">
         {speaker.name}
       </span>
       {formatSpeakerJob(speaker) && (
@@ -205,10 +205,10 @@ function TalkCard({ talk, time }: { talk: Talk; time: string }) {
   return (
     <li className="flex flex-col gap-[16px] rounded-[32px] bg-navy/5 p-[28px]">
       <div className="flex items-start justify-between gap-[24px]">
-        <span className="text-[30px] font-semibold leading-tight">
+        <span className="text-[30px] leading-tight font-semibold">
           {talk.title}
         </span>
-        <span className="shrink-0 rounded-full bg-navy px-[20px] py-[6px] text-[24px] font-semibold tabular-nums text-white">
+        <span className="shrink-0 rounded-full bg-navy px-[20px] py-[6px] text-[24px] font-semibold text-white tabular-nums">
           {time}
         </span>
       </div>
@@ -269,13 +269,13 @@ function AgendaSlide({ event }: { event: Event }) {
                 <span className="relative flex w-[20px] justify-center self-stretch">
                   {/* The line to the dot of the next item */}
                   {index < program.length - 1 && (
-                    <span className="absolute left-1/2 top-1/2 h-[calc(100%+24px)] w-[3px] -translate-x-1/2 bg-navy/30" />
+                    <span className="absolute top-1/2 left-1/2 h-[calc(100%+24px)] w-[3px] -translate-x-1/2 bg-navy/30" />
                   )}
                   <span className="relative my-auto size-[20px] rounded-full bg-navy" />
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[36px] font-semibold leading-tight">
+                <span className="text-[36px] leading-tight font-semibold">
                   {item.title}
                 </span>
                 {item.detail && (
@@ -318,7 +318,7 @@ function HostSlide({ event }: { event: Event }) {
         Our host tonight
       </SlideLabel>
       <h2
-        className={`text-[160px] font-normal leading-[0.95] tracking-[-0.04em] ${enterLate}`}
+        className={`text-[160px] leading-[0.95] font-normal tracking-[-0.04em] ${enterLate}`}
       >
         {event.host}
       </h2>
@@ -351,7 +351,7 @@ function TalkSlide({ event, number }: { event: Event; number: number }) {
           {event.talks.length > 1 ? `Talk ${number}` : 'Talk'} ·{' '}
           {formatTalkTime(event.startTime, index)}
         </SlideLabel>
-        <h2 className="max-w-[1500px] text-[96px] font-semibold leading-[1.05] tracking-[-0.03em]">
+        <h2 className="max-w-[1500px] text-[96px] leading-[1.05] font-semibold tracking-[-0.03em]">
           {talk.title}
         </h2>
       </div>
@@ -360,7 +360,7 @@ function TalkSlide({ event, number }: { event: Event; number: number }) {
           <li key={speaker.name} className="flex items-center gap-[40px]">
             <SpeakerPhoto speaker={speaker} />
             <div className="flex flex-col gap-[8px]">
-              <span className="text-[48px] font-semibold leading-tight">
+              <span className="text-[48px] leading-tight font-semibold">
                 {speaker.name}
               </span>
               {(Boolean(speaker.role) || Boolean(speaker.company)) && (
@@ -449,7 +449,7 @@ function NextEventSlide({
           <EventFacts
             event={nextEvent}
             tone="light"
-            className="flex-col !gap-[32px]"
+            className="flex-col gap-[32px]!"
           />
         </div>
       ) : (
@@ -569,8 +569,8 @@ function CustomSlide({
       {heading}
       {slide.content && (
         <Markdown
-          className={`min-h-0 flex-1 !space-y-[32px] text-[40px] leading-snug [&_h2]:text-[56px] [&_h3]:text-[48px] [&_img]:max-h-[560px] [&_img]:rounded-[32px] [&_ol]:!space-y-[16px] [&_ol]:!pl-[56px] [&_ul]:!space-y-[16px] [&_ul]:!pl-[56px] ${
-            tone === 'navy' ? '[&_h3]:!text-white' : ''
+          className={`min-h-0 flex-1 space-y-[32px]! text-[40px] leading-snug [&_h2]:text-[56px] [&_h3]:text-[48px] [&_img]:max-h-[560px] [&_img]:rounded-[32px] [&_ol]:space-y-[16px]! [&_ol]:pl-[56px]! [&_ul]:space-y-[16px]! [&_ul]:pl-[56px]! ${
+            tone === 'navy' ? '[&_h3]:text-white!' : ''
           } ${enterLate}`}
         >
           {slide.content}

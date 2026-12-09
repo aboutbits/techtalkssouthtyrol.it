@@ -1,8 +1,8 @@
-import { Event } from '../../../lib/types'
 import { EventCard } from '../../events/EventCard'
 import { IconArrowRight } from '../../icons/Icons'
 import { ButtonLink } from '../../shared/Button'
 import { Section, SectionHeader } from '../../shared/Section'
+import type { Event } from '../../../lib/types'
 
 export function PastEvents({ events }: { events: Event[] }) {
   return (

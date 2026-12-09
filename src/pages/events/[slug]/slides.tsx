@@ -1,9 +1,5 @@
-import { GetStaticPropsContext } from 'next'
 import Head from 'next/head'
-import {
-  EventSlidesContext,
-  renderSlide,
-} from '../../../components/slides/EventSlides'
+import { renderSlide } from '../../../components/slides/EventSlides'
 import {
   SlideDeck,
   slideHeight,
@@ -12,7 +8,9 @@ import {
 import { site } from '../../../data/site'
 import { getAllEvents, getEventSlugs } from '../../../lib/events'
 import { getSlides } from '../../../lib/slides'
-import { SlideConfig } from '../../../lib/types'
+import type { EventSlidesContext } from '../../../components/slides/EventSlides'
+import type { SlideConfig } from '../../../lib/types'
+import type { GetStaticPropsContext } from 'next'
 
 type Props = EventSlidesContext & {
   slides: SlideConfig[]

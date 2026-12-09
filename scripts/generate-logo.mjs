@@ -24,7 +24,6 @@ const colors = {
 const BRACE =
   'M100 0C58 0 36 20 36 58V112C36 136 22 147 0 150C22 153 36 164 36 188V242C36 280 58 300 100 300V272C76 272 64 262 64 236V190C64 168 54 156 36 150C54 144 64 132 64 110V64C64 38 76 28 100 28Z'
 
-// eslint-disable-next-line import/no-named-as-default-member -- opentype.js is a CommonJS module
 const font = opentype.parse(
   readFileSync(
     join(
