@@ -20,8 +20,8 @@ The website of the Tech Talks South Tyrol meetup: a Next.js site (Pages Router) 
 
 ## Conventions
 
-- Both `dev` and `build` use Turbopack, the default of Next.js 16. Unlike boilerplate-web, the site sets no CSP and has no bundle analyzer, so it needs no webpack. Turbopack does not run a custom `webpack` config in `next.config.ts`; use `turbopack.rules` instead.
-- The pages are static and revalidate at most once an hour (`revalidateSeconds` in `src/lib/events.ts`), so an event moves from "next" to "past" after its day without a new deployment.
+- Both `dev` and `build` use Turbopack, the default of Next.js 16. Unlike boilerplate-web, the site sets no CSP and has no bundle analyzer, so it needs no webpack. Turbopack never runs a custom `webpack` config, and `next build` stops with an error if `next.config.ts` has a `webpack` config but no `turbopack` config; use `turbopack.rules` instead.
+- Every page except the event slides is static and revalidates at most once an hour (`revalidate: revalidateSeconds` from `src/lib/events.ts`), so an event moves from "next" to "past" after its day without a new deployment; the slides at `/events/<slug>/slides` change only with a new deployment.
 - `next-env.d.ts` is generated and ignored by Git.
 
 <!-- BEGIN:nextjs-agent-rules -->
