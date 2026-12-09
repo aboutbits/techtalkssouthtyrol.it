@@ -7,8 +7,6 @@
   --breakpoint-xl: 1280px;
 
   --color-*: initial;
-  --color-current: currentColor;
-  --color-transparent: rgba(0, 0, 0, 0);
   --color-white: #ffffff;
   --color-navy: #071b2d;
   --color-navy-light: #0f2840;
@@ -86,10 +84,10 @@
 
 /* The soft pastel gradient of the flyer */
 @utility bg-pastel {
-  background-color: #fef3ce;
+  background-color: var(--color-cream);
   background-image:
-    radial-gradient(at 0% 100%, #a0d4e0 0px, transparent 55%),
-    radial-gradient(at 15% 25%, #fbdcda 0px, transparent 45%),
-    radial-gradient(at 100% 0%, #fef3ce 0px, transparent 50%),
-    radial-gradient(at 40% 90%, #bcd5dc 0px, transparent 50%);
+    radial-gradient(at 0% 100%, var(--color-sky) 0px, transparent 55%),
+    radial-gradient(at 15% 25%, var(--color-blush) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, var(--color-cream) 0px, transparent 50%),
+    radial-gradient(at 40% 90%, var(--color-mist) 0px, transparent 50%);
 }
